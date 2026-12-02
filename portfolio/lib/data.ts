@@ -12,7 +12,7 @@ export const profile = {
   cv: "/Upeja_Perera_CV.pdf",
   photo: "/upeja.jpg" as string | null,
   about: [
-    "I lead the technology side of PR at HardTalk, a Colombo agency. I started there as a web solutions executive building campaign sites and kiosks, and now set technical direction for every digital platform we ship.",
+    "I lead the technology side of HardTalk, a Colombo agency. I started there as a web solutions executive building campaign sites , and now set technical direction for every digital platform we ship.",
     "Alongside client work I study and build machine learning systems: a GRU-based sales forecaster for a retail client, and a used car price predictor. I hold a BSc (Hons) in Software Engineering from Cardiff Metropolitan University and an AI/ML Engineer certificate from SLIIT.",
   ],
 };
