@@ -2,6 +2,7 @@ import Image from "next/image";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { CvIcon, GitHubIcon, LinkedInIcon, WhatsAppIcon } from "@/components/Icons";
 import { PageMotion } from "@/components/PageMotion";
+import { SkillLogo } from "@/components/SkillLogos";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   beyond,
@@ -160,17 +161,44 @@ export default function Home() {
         <section id="skills" className="section" aria-labelledby="skills-title">
           <div className="wrap">
             <h2 id="skills-title" className="section-title">Skills</h2>
-            <div className="skills">
-              {skills.map((s) => (
-                <div key={s.group}>
-                  <h3 className="skill-group-title">{s.group}</h3>
-                  <ul className="bullets">
-                    {s.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+            <div className="skills-groups">
+              {skills.map((group, groupIdx) => {
+                const repeatCount = group.items.length < 6 ? 2 : 1;
+                const halfItems = Array.from({ length: repeatCount }, () => group.items).flat();
+                return (
+                  <div key={group.group} className="skills-group">
+                    <h3 className="skill-group-title">{group.group}</h3>
+                    <div className="skills-marquee" aria-label={group.group}>
+                      <div
+                        className="skills-track"
+                        style={{ animationDuration: `${22 + (groupIdx % 3) * 4}s` }}
+                      >
+                        {[0, 1].map((dup) => (
+                          <ul
+                            key={dup}
+                            className="skills-row"
+                            aria-hidden={dup === 1 ? "true" : undefined}
+                          >
+                            {halfItems.map((item, idx) => (
+                              <li key={`${dup}-${idx}-${item}`} className="skill-logo-item">
+                                <button
+                                  type="button"
+                                  className="skill-logo-btn"
+                                  aria-label={item}
+                                  tabIndex={dup === 1 || idx >= group.items.length ? -1 : undefined}
+                                >
+                                  <SkillLogo name={item} />
+                                  <span className="skill-logo-tooltip">{item}</span>
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

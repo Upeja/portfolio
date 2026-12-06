@@ -180,6 +180,7 @@ a {
   .nav-links {
     gap: 0.9rem;
   }
+
   .nav-links a.hide-sm {
     display: none;
   }
@@ -457,6 +458,7 @@ html.motion-ready .entries li.is-visible {
   .timeline {
     padding-left: 1.35rem;
   }
+
   .timeline>li::before {
     left: calc(-1.35rem - 7px);
   }
@@ -590,44 +592,142 @@ html.motion-ready .entries li.is-visible {
   text-underline-offset: 6px;
 }
 
-/* Skills */
-.skills {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.15rem;
-  margin: 0;
-}
-
-@media (min-width: 40rem) {
-  .skills {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 60rem) {
-  .skills {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.skills>div {
-  padding: 1.2rem 1.35rem;
-  background: color-mix(in srgb, var(--paper-2) 68%, transparent);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--line);
-  border-radius: 0.9rem;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.skills>div:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--sky) 45%, var(--line));
-  box-shadow: 0 12px 26px -18px color-mix(in srgb, var(--sky) 45%, transparent);
+/* Skills Marquee */
+.skills-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
 }
 
 .skill-group-title {
-  margin: 0 0 0.6rem !important;
-  font-size: 1.05rem !important;
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.skills-marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: 2.35rem 0.65rem;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.skills-track {
+  display: flex;
+  width: max-content;
+  animation: skills-scroll 26s linear infinite;
+}
+
+.skills-marquee:hover .skills-track,
+.skills-marquee:focus-within .skills-track {
+  animation-play-state: paused;
+}
+
+.skills-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0 1.25rem 0 0;
+}
+
+.skill-logo-item {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.skill-logo-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11.5rem;
+  height: 5.75rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper-2) 64%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-logo-btn:hover,
+.skill-logo-btn:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--sky);
+  box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--sky) 65%, transparent);
+}
+
+.skill-logo-mark {
+  display: inline-flex;
+  width: 3.15rem;
+  height: 3.15rem;
+}
+
+.skill-logo-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.skill-logo-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.55rem);
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--sky) 45%, var(--line));
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 5;
+}
+
+.skill-logo-btn:hover .skill-logo-tooltip,
+.skill-logo-btn:focus-visible .skill-logo-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes skills-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee {
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .skills-track {
+    animation: none;
+    width: auto;
+  }
+
+  .skills-row[aria-hidden="true"] {
+    display: none;
+  }
+
+  .skills-row {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
 }
 
 /* Education and leadership lists */
