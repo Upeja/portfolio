@@ -9,11 +9,15 @@ export const profile = {
   email: "upeja2002perera@gmail.com",
   linkedin: "https://www.linkedin.com/in/upeja-perera-7528a7260/",
   github: "https://github.com/Upeja",
+  // TODO: replace with your number in international format without the plus sign
+  whatsapp: "https://wa.me/94772696838",
   cv: "/Upeja_Perera_CV.pdf",
   photo: "/upeja.jpg" as string | null,
   about: [
-    "I lead the technology side of HardTalk, a Colombo agency. I started there as a web solutions executive building campaign sites , and now set technical direction for every digital platform we ship.",
-    "Alongside client work I study and build machine learning systems: a GRU-based sales forecaster for a retail client, and a used car price predictor. I hold a BSc (Hons) in Software Engineering from Cardiff Metropolitan University and an AI/ML Engineer certificate from SLIIT.",
+    "I lead the technology side of PR at HardTalk, a Colombo agency. I joined as a web solutions executive building campaign sites and kiosks, moved up to PR Tech Lead, and now set technical direction for every digital platform we ship as Senior PR Tech Lead.",
+    "I hold a BSc (Hons) in Software Engineering from Cardiff Metropolitan University (Second Class Upper Division, 2026), an AI/ML Engineer certificate from SLIIT, and a Foundations of Project Management certificate from the University of Moratuwa.",
+    "Alongside client work I build machine learning systems, including MarketPredict, a GRU-based sales forecaster for a retail client, and a used car price predictor, plus full stack apps such as the Pahana billing system.",
+    "Going forward, I want to keep building and leading AI-assisted web products, and deepen my applied AI and software engineering skills through postgraduate study.",
   ],
 };
 
@@ -32,7 +36,6 @@ export const experience: Role[] = [
     points: [
       "Set PR technology strategy and own technical delivery across every digital platform.",
       "Make architecture decisions, hold the team to code quality standards and coordinate delivery across teams.",
-      "Presented the first-quarter results to the board: the internal PMS rollout, the Lanka Milk Foods website and the Denza EV microsite.",
     ],
   },
   {
@@ -41,7 +44,6 @@ export const experience: Role[] = [
     points: [
       "Led the engineering team that designs, builds and maintains web apps and PR technology systems.",
       "Built responsive sites and web apps in React, TypeScript and CSS for client campaigns and media operations.",
-      "Mentored junior developers through code reviews and pair programming.",
       "Added automation to PR and media workflows to cut manual work.",
     ],
   },

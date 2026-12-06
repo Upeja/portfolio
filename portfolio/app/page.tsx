@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { AmbientBackground } from "@/components/AmbientBackground";
+import { CvIcon, GitHubIcon, LinkedInIcon, WhatsAppIcon } from "@/components/Icons";
 import { PageMotion } from "@/components/PageMotion";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
@@ -87,20 +88,24 @@ export default function Home() {
         </section>
 
         <section className="section" aria-labelledby="about-title" style={{ marginTop: "clamp(3rem, 7vw, 5rem)" }}>
-          <div className="wrap section-grid">
-            <h2 id="about-title">About</h2>
-            <div className="about measure">
-              {profile.about.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-              <p className="muted" style={{ fontSize: "1rem" }}>Languages: {languages}.</p>
+          <div className="wrap">
+            <h2 id="about-title" className="section-title">About</h2>
+            <div className="about-card">
+              <ul className="bullets measure">
+                {profile.about.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="muted" style={{ fontSize: "1rem", margin: "1.25rem 0 0" }}>
+                Languages: {languages}.
+              </p>
             </div>
           </div>
         </section>
 
         <section id="experience" className="section" aria-labelledby="exp-title">
-          <div className="wrap section-grid">
-            <h2 id="exp-title">Experience at HardTalk</h2>
+          <div className="wrap">
+            <h2 id="exp-title" className="section-title">Experience at HardTalk</h2>
             <ol className="timeline">
               {experience.map((r) => (
                 <li key={r.title}>
@@ -121,57 +126,59 @@ export default function Home() {
         </section>
 
         <section id="projects" className="section" aria-labelledby="proj-title">
-          <div className="wrap section-grid">
-            <h2 id="proj-title">Projects</h2>
-            <div>
-              <article className="feature">
-                <h3>{featured.name}</h3>
-                <p className="measure" style={{ margin: "0.5rem 0 1rem" }}>{featured.summary}</p>
-                <ul className="bullets measure">
-                  {featured.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-                <Stack items={featured.stack} />
-                <ProjectLink project={featured} />
-              </article>
-              <div style={{ marginTop: "2rem" }}>
-                {projects.map((p) => (
-                  <article key={p.name} className="project-row">
-                    <h3>{p.name}</h3>
-                    <p className="summary measure">{p.summary}</p>
-                    <ul className="bullets measure">
-                      {p.points.map((pt) => (
-                        <li key={pt}>{pt}</li>
-                      ))}
-                    </ul>
-                    <Stack items={p.stack} />
-                    <ProjectLink project={p} />
-                  </article>
+          <div className="wrap">
+            <h2 id="proj-title" className="section-title">Projects</h2>
+            <article className="feature">
+              <h3>{featured.name}</h3>
+              <p className="measure" style={{ margin: "0.5rem 0 1rem" }}>{featured.summary}</p>
+              <ul className="bullets measure">
+                {featured.points.map((p) => (
+                  <li key={p}>{p}</li>
                 ))}
-              </div>
+              </ul>
+              <Stack items={featured.stack} />
+              <ProjectLink project={featured} />
+            </article>
+            <div className="projects-grid">
+              {projects.map((p) => (
+                <article key={p.name} className="project-row">
+                  <h3>{p.name}</h3>
+                  <p className="summary measure">{p.summary}</p>
+                  <ul className="bullets measure">
+                    {p.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                  <Stack items={p.stack} />
+                  <ProjectLink project={p} />
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
         <section id="skills" className="section" aria-labelledby="skills-title">
-          <div className="wrap section-grid">
-            <h2 id="skills-title">Skills</h2>
-            <dl className="skills">
+          <div className="wrap">
+            <h2 id="skills-title" className="section-title">Skills</h2>
+            <div className="skills">
               {skills.map((s) => (
                 <div key={s.group}>
-                  <dt>{s.group}</dt>
-                  <dd>{s.items.join(", ")}</dd>
+                  <h3 className="skill-group-title">{s.group}</h3>
+                  <ul className="bullets">
+                    {s.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
               ))}
-            </dl>
+            </div>
           </div>
         </section>
 
         <section className="section" aria-labelledby="edu-title">
-          <div className="wrap section-grid">
-            <h2 id="edu-title">Education and certificates</h2>
-            <ul className="entries measure">
+          <div className="wrap">
+            <h2 id="edu-title" className="section-title">Education and certificates</h2>
+            <ul className="entries">
               {education.map((e) => (
                 <li key={e.title}>
                   <h3>{e.title}</h3>
@@ -186,9 +193,9 @@ export default function Home() {
         </section>
 
         <section className="section" aria-labelledby="lead-title">
-          <div className="wrap section-grid">
-            <h2 id="lead-title">Leadership</h2>
-            <ul className="entries measure">
+          <div className="wrap">
+            <h2 id="lead-title" className="section-title">Leadership</h2>
+            <ul className="entries">
               {beyond.map((b) => (
                 <li key={b.title}>
                   <h3>{b.title}</h3>
@@ -202,16 +209,53 @@ export default function Home() {
 
         <section id="contact" className="section" aria-labelledby="contact-title">
           <div className="wrap">
-            <h2 id="contact-title" style={{ marginBottom: "1.5rem" }}>Contact</h2>
-            <p className="measure" style={{ margin: "0 0 1.25rem" }}>
-              I&apos;m open to engineering roles, technical leadership and interesting builds. Email is the fastest way to reach me.
-            </p>
-            <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
-            <div className="hero-links" style={{ marginTop: "2rem" }}>
-              <a className="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a className="btn btn-ghost" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a className="btn btn-ghost" href={profile.cv} download>Download CV</a>
+            <h2 id="contact-title" className="section-title">{profile.name}</h2>
+            <div className="contact-icons">
+              <a
+                className="icon-btn"
+                href={profile.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                title="Chat on WhatsApp"
+              >
+                <WhatsAppIcon width={20} height={20} />
+              </a>
+              <a
+                className="icon-btn"
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                title="LinkedIn profile"
+              >
+                <LinkedInIcon width={20} height={20} />
+              </a>
+              <a
+                className="icon-btn"
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                title="GitHub profile"
+              >
+                <GitHubIcon width={20} height={20} />
+              </a>
+              <a
+                className="icon-btn"
+                href={profile.cv}
+                download
+                aria-label="Download CV"
+                title="Download CV"
+              >
+                <CvIcon width={20} height={20} />
+              </a>
             </div>
+            <p style={{ margin: "1.25rem 0 0" }}>
+              <a className="contact-email-plain" href={`mailto:${profile.email}`}>
+                {profile.email}
+              </a>
+            </p>
           </div>
         </section>
       </main>
