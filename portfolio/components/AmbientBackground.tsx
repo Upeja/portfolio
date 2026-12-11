@@ -503,9 +503,16 @@ export function AmbientBackground() {
     };
 
     const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Canvas is sized with 100lvh in CSS, so its box ignores the mobile
+      // URL bar showing/hiding; skip the rebuild when nothing really changed.
+      const rect = canvas.getBoundingClientRect();
+      const nextWidth = Math.round(rect.width) || window.innerWidth;
+      const nextHeight = Math.round(rect.height) || window.innerHeight;
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (nextWidth === width && nextHeight === height && nextDpr === dpr && particles.length) return;
+      width = nextWidth;
+      height = nextHeight;
+      dpr = nextDpr;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

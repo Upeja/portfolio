@@ -52,7 +52,9 @@ body {
   position: fixed;
   inset: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  /* Large viewport height: stays fixed while the mobile URL bar shows/hides */
+  height: 100lvh;
   pointer-events: none;
   z-index: 0;
 }
@@ -144,6 +146,7 @@ a {
   display: flex;
   align-items: center;
   gap: 1.5rem;
+  margin-left: auto;
 }
 
 .nav-links a {
@@ -176,13 +179,46 @@ a {
   transform: scaleX(1);
 }
 
+/* Mobile: brand + theme toggle on row one, swipeable section links on row two */
 @media (max-width: 40rem) {
-  .nav-links {
-    gap: 0.9rem;
+  html {
+    scroll-padding-top: 6.5rem;
   }
 
-  .nav-links a.hide-sm {
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-top: 0.4rem;
+  }
+
+  .nav-links {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: 0.35rem 0.55rem;
+  }
+
+  .nav-links::-webkit-scrollbar {
     display: none;
+  }
+
+  .nav-links a {
+    flex: 0 0 auto;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .nav-links a.is-active {
+    border-color: var(--sky);
+    background: var(--sky-soft);
   }
 }
 
@@ -253,12 +289,6 @@ a {
   .hero-media {
     justify-self: end;
     max-width: 23rem;
-  }
-}
-
-@media (min-width: 56rem) {
-  .hero-media {
-    justify-self: end;
   }
 }
 
@@ -812,8 +842,312 @@ html.motion-ready .entries li.is-visible {
 
 .site-footer {
   padding-block: 2rem 3rem;
+  padding-bottom: max(3rem, env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   font-family: var(--display);
   font-size: 0.9rem;
   color: var(--muted);
+}
+
+/* Project cards: actions row + details dialog */
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.details-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--sky);
+  border-radius: 999px;
+  background: var(--sky-soft);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.details-btn span {
+  transition: transform 0.18s ease;
+}
+
+.details-btn:hover {
+  background: var(--sky);
+  color: #fff;
+}
+
+.details-btn:hover span {
+  transform: translateX(3px);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.project-dialog {
+  width: min(100% - 2rem, 46rem);
+  max-height: min(88dvh, 52rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--sky) 35%, var(--line));
+  border-radius: 1.1rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.5);
+  overscroll-behavior: contain;
+}
+
+.project-dialog::backdrop {
+  background: color-mix(in srgb, #050b12 55%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.project-dialog[open] {
+  animation: dialog-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-dialog[open]::backdrop {
+  animation: backdrop-in 0.28s ease;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.project-dialog-body {
+  padding: clamp(1.35rem, 4vw, 2.25rem);
+}
+
+.project-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-dialog h3 {
+  font-family: var(--heading);
+  font-size: clamp(1.45rem, 4vw, 1.9rem);
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0;
+}
+
+.project-dialog h4 {
+  font-family: var(--display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 1.5rem 0 0.75rem;
+}
+
+.dialog-close {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.dialog-close:hover {
+  border-color: var(--sky);
+  color: var(--sky);
+}
+
+.project-dialog-summary {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+
+.project-dialog-result {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--signal);
+  background: color-mix(in srgb, var(--signal) 10%, transparent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.project-dialog-gallery {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.project-dialog-gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+}
+
+.project-dialog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* Phones: the dialog becomes a bottom sheet */
+@media (max-width: 40rem) {
+  .project-dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: 90dvh;
+    margin: auto 0 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+    border-bottom: 0;
+  }
+
+  .project-dialog-body {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  .project-dialog[open] {
+    animation-name: sheet-in;
+  }
+
+  @keyframes sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  .project-dialog-links .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog[open],
+  .project-dialog[open]::backdrop {
+    animation: none;
+  }
+}
+
+/* Copy email */
+.copy-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.copy-btn {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.copy-btn:hover {
+  border-color: var(--sky);
+}
+
+.copy-btn[data-copied] {
+  border-color: var(--sky);
+  background: var(--sky);
+  color: #fff;
+}
+
+/* Small screens: smaller skill tiles */
+@media (max-width: 40rem) {
+  .skill-logo-btn {
+    width: 8.25rem;
+    height: 4.75rem;
+  }
+
+  .skill-logo-mark {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .skills-row {
+    gap: 0.85rem;
+    padding-right: 0.85rem;
+  }
+}
+
+/* Touch devices: no hover, so avoid "stuck" lifted cards after a tap,
+   show skill names as labels, and give press feedback instead */
+@media (hover: none) {
+  .hero-photo:hover,
+  .btn:hover,
+  .feature:hover,
+  .project-row:hover,
+  .entries li:hover,
+  .stack li:hover,
+  .icon-btn:hover,
+  .skill-logo-btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .feature:active,
+  .project-row:active,
+  .entries li:active,
+  .timeline>li:active,
+  .btn:active,
+  .icon-btn:active,
+  .skill-logo-btn:active {
+    transform: scale(0.98);
+    border-color: var(--sky);
+  }
+
+  .skills-marquee {
+    padding-block: 0.65rem;
+  }
+
+  .skill-logo-btn {
+    flex-direction: column;
+    gap: 0.35rem;
+    height: auto;
+    padding-block: 0.75rem 0.6rem;
+  }
+
+  .skill-logo-tooltip,
+  .skill-logo-btn:hover .skill-logo-tooltip {
+    position: static;
+    transform: none;
+    opacity: 1;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
 }

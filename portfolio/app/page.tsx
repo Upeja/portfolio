@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { AmbientBackground } from "@/components/AmbientBackground";
+import { CopyEmail } from "@/components/CopyEmail";
 import { CvIcon, GitHubIcon, LinkedInIcon, WhatsAppIcon } from "@/components/Icons";
 import { PageMotion } from "@/components/PageMotion";
+import { ProjectDialog } from "@/components/ProjectDialog";
 import { SkillLogo } from "@/components/SkillLogos";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
@@ -13,7 +15,6 @@ import {
   profile,
   projects,
   skills,
-  type Project,
 } from "@/lib/data";
 
 function Stack({ items }: { items: string[] }) {
@@ -23,17 +24,6 @@ function Stack({ items }: { items: string[] }) {
         <li key={s}>{s}</li>
       ))}
     </ul>
-  );
-}
-
-function ProjectLink({ project }: { project: Project }) {
-  if (!project.href) return null;
-  return (
-    <p style={{ margin: "1rem 0 0" }}>
-      <a className="link-inline" href={project.href} target="_blank" rel="noopener noreferrer">
-        View {project.name} on GitHub
-      </a>
-    </p>
   );
 }
 
@@ -48,12 +38,12 @@ export default function Home() {
             Upeja Perera
           </a>
           <div className="nav-links">
-            <a href="#experience" className="hide-sm">Experience</a>
-            <a href="#projects" className="hide-sm">Projects</a>
-            <a href="#skills" className="hide-sm">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
             <a href="#contact">Contact</a>
-            <ThemeToggle />
           </div>
+          <ThemeToggle />
         </nav>
       </header>
 
@@ -138,20 +128,29 @@ export default function Home() {
                 ))}
               </ul>
               <Stack items={featured.stack} />
-              <ProjectLink project={featured} />
+              <div className="card-actions">
+                <ProjectDialog project={featured} />
+                {featured.href && (
+                  <a className="link-inline" href={featured.href} target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
+                )}
+              </div>
             </article>
             <div className="projects-grid">
               {projects.map((p) => (
                 <article key={p.name} className="project-row">
                   <h3>{p.name}</h3>
                   <p className="summary measure">{p.summary}</p>
-                  <ul className="bullets measure">
-                    {p.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
                   <Stack items={p.stack} />
-                  <ProjectLink project={p} />
+                  <div className="card-actions">
+                    <ProjectDialog project={p} />
+                    {p.href && (
+                      <a className="link-inline" href={p.href} target="_blank" rel="noopener noreferrer">
+                        GitHub
+                      </a>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
@@ -279,11 +278,7 @@ export default function Home() {
                 <CvIcon width={20} height={20} />
               </a>
             </div>
-            <p style={{ margin: "1.25rem 0 0" }}>
-              <a className="contact-email-plain" href={`mailto:${profile.email}`}>
-                {profile.email}
-              </a>
-            </p>
+            <CopyEmail email={profile.email} />
           </div>
         </section>
       </main>

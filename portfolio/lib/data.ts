@@ -64,7 +64,14 @@ export type Project = {
   summary: string;
   points: string[];
   stack: string[];
+  /** GitHub repo link */
   href?: string;
+  /** Optional: live demo URL. Adds a "Live demo" button in the details panel. */
+  demo?: string;
+  /** Optional: one-line outcome, e.g. "92% accuracy" or "Used daily by 5 staff". */
+  result?: string;
+  /** Optional: screenshots. Put files in public/projects/ and use "/projects/name.png". */
+  images?: { src: string; alt: string }[];
 };
 
 export const featured: Project = {
@@ -73,7 +80,7 @@ export const featured: Project = {
     "A sales forecasting dashboard for Lanka Leather Leader, a leather goods retailer in Makola.",
   points: [
     "A GRU neural network learns from historical monthly sales and forecasts the months ahead.",
-    "Time-series modelling and feature engineering capture seasonal peaks such as the Sinhala and Tamil New Year in April and the December holidays.",
+    "A seasonal decomposition view separates each product's trend from seasonal peaks such as the Sinhala and Tamil New Year in April and the December holidays.",
     "Built and tested against a synthetic dataset of 2,272 sales records from June 2023 to February 2026.",
   ],
   stack: ["Python", "TensorFlow", "Pandas", "NumPy"],
@@ -86,10 +93,10 @@ export const projects: Project[] = [
     summary:
       "Estimates a used car's market value from its attributes and historical listings.",
     points: [
-      "A regression model trained on vehicle attributes and past listings.",
-      "A React front end returns an estimate as the user types.",
+      "A LightGBM regression model trained on Kaggle used car data. Prices are log-transformed to reduce the effect of skew and outliers, then converted back for display.",
+      "A Streamlit app gives a single estimate from a form with searchable dropdowns, or batch estimates from an uploaded CSV with a downloadable result.",
     ],
-    stack: ["Python", "Scikit-learn", "React"],
+    stack: ["Python", "LightGBM", "Streamlit"],
     href: "https://github.com/Upeja/car_price_app",
   },
   {
@@ -153,4 +160,4 @@ export const beyond = [
   { title: "Member, Leo Club of Colombo Griffins", period: "Ongoing", note: "Community and leadership programmes." },
 ];
 
-export const languages = "Sinhala (native), English (professional), Tamil (basic)";
+export const languages = "Sinhala (native), English (professional), German (basic), Tamil (basic)";
